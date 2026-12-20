@@ -2,10 +2,10 @@ import { Component, lazy, Suspense, useEffect, useLayoutEffect, useRef, useState
 import { perfil } from '../content.js'
 import { useIdioma, useTextos } from '../lib/idioma.js'
 import { isMotionPaused, useAutoMotion, useMotionPaused } from '../lib/motion.js'
-import { introFuera, piezaLista } from '../lib/intro.js'
+import { introFuera, piezaLista, turnoCarnet } from '../lib/intro.js'
 import { ruta } from '../lib/ruta.js'
 
-const Lanyard = lazy(() => import('./Lanyard.jsx'))
+const Lanyard = lazy(() => turnoCarnet.then(() => import('./Lanyard.jsx')))
 
 // Si el navegador no puede crear WebGL, el carnet 3D desaparece y el resto de la página sigue en pie.
 class SinWebGL extends Component {

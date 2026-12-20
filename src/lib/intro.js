@@ -2,7 +2,7 @@
 // Todo lo pesado se monta mientras está quieto: así no hay nada en pantalla que se pueda trabar.
 const SOSTENER = 500 // ms como mínimo con el logo quieto y nítido
 const ESPERA_FUENTES = 2500 // topes para no retener la página con una red o un equipo lentos
-const ESPERA_PORTADA = 3500
+const ESPERA_PORTADA = 2500
 
 const el = document.getElementById('intro')
 const raiz = document.documentElement
@@ -28,6 +28,17 @@ export const entradaLista = el?.isConnected ? Promise.race([animaciones(), salto
 // Piezas pesadas de la portada: el fondo pintado y el carnet 3D. Cada una avisa cuando ya se puede dibujar.
 const piezas = { fondo: promesa(), carnet: promesa() }
 export const piezaLista = (nombre) => piezas[nombre][1]()
+// Para lo que se baja por adelantado: primero el carnet, que es lo que la persona tiene delante.
+export const redLibre = Promise.race([piezas.carnet[0], introCerrada.then(() => pausa(15000))])
+
+// El carnet 3D pesa más que todo lo demás junto (motor 3D y físicas). Si ya se descargó cuando la página se monta,
+// entra con la portada; si no, la portada abre sin esperarlo y el carnet cae después, con la presentación ya cerrada.
+const [turnoCarnet, darTurnoCarnet] = promesa()
+export { turnoCarnet }
+const descargado = (link) => performance.getEntriesByName(link.href).length
+  ? Promise.resolve()
+  : new Promise((r) => { link.addEventListener('load', r, { once: true }) })
+const modulosListos = Promise.all([...document.querySelectorAll('link[rel="modulepreload"]')].map(descargado))
 
 // Espera a que el navegador termine lo pendiente: tres cuadros seguidos a tiempo, o medio segundo.
 const calma = () => new Promise((r) => {
@@ -44,13 +55,18 @@ const calma = () => new Promise((r) => {
 })
 
 export async function abrirPagina() {
-  if (!el?.isConnected) { avisarFuera(); avisarCerrada(); return }
+  if (!el?.isConnected) { avisarFuera(); avisarCerrada(); darTurnoCarnet(); return }
+  const portada = async () => {
+    const aTiempo = await Promise.race([modulosListos.then(() => true), pausa(SOSTENER).then(() => false)])
+    if (aTiempo) darTurnoCarnet()
+    await Promise.all([piezas.fondo[0], aTiempo && piezas.carnet[0]])
+  }
   await Promise.race([
     salto,
     Promise.all([
       pausa(SOSTENER),
       Promise.race([document.fonts.ready, pausa(ESPERA_FUENTES)]),
-      Promise.race([Promise.all([piezas.fondo[0], piezas.carnet[0]]), pausa(ESPERA_PORTADA)]),
+      Promise.race([portada(), pausa(ESPERA_PORTADA)]),
     ]),
   ])
   await calma()
@@ -61,4 +77,5 @@ export async function abrirPagina() {
   await animaciones()
   el.remove()
   avisarCerrada()
+  darTurnoCarnet()
 }

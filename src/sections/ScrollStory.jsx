@@ -3,6 +3,7 @@ import { secuencia } from '../content.js'
 import Fuegos from './Fuegos.jsx'
 import { bucle } from '../lib/bucle.js'
 import { enCola } from '../lib/cola.js'
+import { introCerrada, redLibre } from '../lib/intro.js'
 import { useTextos } from '../lib/idioma.js'
 import { useScrollProgress } from '../lib/useScrollProgress.js'
 
@@ -34,6 +35,10 @@ function cuadroDe(p) {
   return ULTIMO
 }
 
+// Los cuadros no se piden hasta que la presentación cierra: antes, la red es para la portada.
+let abierta = false
+introCerrada.then(() => { abierta = true })
+
 export default function ScrollStory() {
   const t = useTextos().personaje
   const section = useRef(null)
@@ -48,6 +53,7 @@ export default function ScrollStory() {
 
   const imagen = (k) => {
     let im = cache.current.get(k)
+    if (!im && !abierta) return null
     if (!im) {
       im = new Image()
       im.decoding = 'async'
@@ -135,6 +141,7 @@ export default function ScrollStory() {
   }, [])
 
   useScrollProgress(section, render)
+  useEffect(() => { Promise.all([introCerrada, redLibre]).then(() => pintar(base.current)) }, [pintar])
 
   // Mientras la pantalla está a la vista, el personaje "respira": cuando el scroll se detiene en una frase
   // se mece unos cuadros de ida y vuelta, así nunca parece una imagen congelada.
@@ -165,7 +172,7 @@ export default function ScrollStory() {
     if (navigator.connection?.saveData) return
     const faltan = Array.from({ length: secuencia.total }, (_, k) => k).filter((k) => !QUITADOS.has(k))
     const bajar = async () => { while (viva() && faltan.length) await fetch(nombre(faltan.shift()), { priority: 'low' }).then((r) => r.blob()).catch(() => {}) }
-    Promise.all([bajar(), bajar(), bajar()]) // sin await: la cola sigue con las demás secciones
+    redLibre.then(() => { bajar(); bajar(); bajar() }) // sin await: la cola sigue con las demás secciones
   }), [])
 
   // Al cambiar de idioma las palabras son otras: se colocan donde va el scroll.
