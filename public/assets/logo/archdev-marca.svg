@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="ArchDev">
+  <defs>
+    <linearGradient id="g" x1="20" y1="10" x2="180" y2="190" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7ccbff"/><stop offset="0.55" stop-color="#5eead4"/><stop offset="1" stop-color="#ffb56b"/></linearGradient>
+  </defs>
+  <path d="M100 8 L180 54 V146 L100 192 L20 146 V54 Z" fill="#070d24" stroke="url(#g)" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M100 26 L164 63 V137 L100 174 L36 137 V63 Z" fill="none" stroke="#7ccbff" stroke-opacity=".22" stroke-width="2"/>
+  <g fill="none" stroke="url(#g)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M47 140 L78 63 L109 140"/>
+    <path d="M60 112 H96"/>
+    <path d="M122 140 V63 H139 A21 21 0 0 1 139 105 H122"/>
+    <path d="M141 105 L158 140"/>
+  </g>
+  <circle cx="100" cy="8" r="5" fill="#ffb56b"/>
+</svg>

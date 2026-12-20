@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Archye, backend e IA</title>
+    <meta name="description" content="Archye, desarrollador backend e IA: APIs, agentes, automatización con Python y n8n, y despliegues con Docker y Linux." />
+    <meta name="theme-color" content="#060a1c" />
+    <meta property="og:title" content="Archye, backend e IA" />
+    <meta property="og:description" content="APIs, agentes de IA y automatización llevados a producción." />
+    <meta property="og:type" content="website" />
+    <script>
+      // Idioma, antes del primer cuadro: ?lang= en el enlace, el que la persona eligió antes, los del navegador, o inglés.
+      (() => {
+        let elegido
+        try { elegido = localStorage.getItem('idioma') } catch {}
+        const html = { es: 'es', en: 'en', pt: 'pt-BR' }
+        const id = [new URLSearchParams(location.search).get('lang'), elegido, ...(navigator.languages ?? [navigator.language])]
+          .map((l) => l?.slice(0, 2).toLowerCase()).find((l) => Object.hasOwn(html, l ?? '')) ?? 'en'
+        document.documentElement.lang = html[id]
+      })()
+    </script>
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/assets/kit/icon.css" />
+    <style>
+      /* Presentación: va aquí y no en React para que salga desde el primer cuadro, antes de que cargue la app.
+         La cierra src/lib/intro.js. */
+      @property --intro-r { syntax: '<length>'; inherits: true; initial-value: 0px; }
+      html { background: #060a1c; }
+      #intro { --intro-r: -20vmax; position: fixed; inset: 0; z-index: 1000; overflow: hidden; }
+      .intro-vidrio, .intro-fondo { position: absolute; inset: 0; }
+      .intro-vidrio {
+        visibility: hidden;
+        -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+        -webkit-mask-image: radial-gradient(circle, #0000 calc(var(--intro-r) - 18vmax), #000 var(--intro-r));
+        mask-image: radial-gradient(circle, #0000 calc(var(--intro-r) - 18vmax), #000 var(--intro-r));
+      }
+      .intro-fondo {
+        background:
+          radial-gradient(34rem 22rem at 50% 50%, rgba(124, 203, 255, 0.13), transparent 70%),
+          radial-gradient(22rem 9rem at 50% 62%, rgba(255, 181, 107, 0.12), transparent 70%),
+          #060a1c;
+        -webkit-mask-image: radial-gradient(circle, #0000 calc(var(--intro-r) - 8vmax), #000 calc(var(--intro-r) + 9vmax));
+        mask-image: radial-gradient(circle, #0000 calc(var(--intro-r) - 8vmax), #000 calc(var(--intro-r) + 9vmax));
+      }
+      .intro-marca { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; }
+      /* luz detrás del logo: la anima la tarjeta gráfica, así que sigue viva mientras se prepara la página */
+      .intro-marca::before {
+        content: ''; position: absolute; left: 50%; top: 50%; width: 44rem; height: 30rem; margin: -15rem 0 0 -22rem;
+        background: radial-gradient(closest-side, rgba(124, 203, 255, 0.16), rgba(94, 234, 212, 0.05) 60%, transparent);
+      }
+      .intro-logo, .intro-nombre, .intro-desc { position: relative; }
+      .intro-logo { width: clamp(84px, 9vw, 124px); height: auto; overflow: visible; }
+      .intro-nombre { width: clamp(210px, 23vw, 330px); height: auto; margin-top: 1.5rem; overflow: visible; }
+      .intro-desc {
+        margin: 0.9rem 0 0; padding-inline: 1rem; text-align: center;
+        font: 500 clamp(0.75rem, 1vw, 0.9375rem)/1.5 'JetBrains Mono', ui-monospace, monospace;
+        letter-spacing: 0.08em; color: #c3cde8;
+      }
+      html:not(.intro-quieta) {
+        & .intro-fondo { animation: intro-luz 0.9s ease-out both; }
+        & .intro-marca::before { animation: intro-respira 1.1s ease-in-out 0.5s infinite alternate both; }
+        & .intro-logo { animation: intro-enfoca 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both; }
+        & .intro-nombre path { animation: intro-enfoca-letra 0.7s cubic-bezier(0.22, 1, 0.36, 1) calc(0.4s + var(--i) * 65ms) both; }
+        & .intro-desc { animation: intro-enfoca-letra 0.7s ease-out 0.95s both; }
+        & .is-salida { animation: intro-abre 1.35s both; }
+        & .is-salida .intro-vidrio { visibility: visible; }
+        & .is-salida .intro-marca { animation: intro-marca-sale 0.5s ease-in both; }
+      }
+      .intro-quieta .is-salida { opacity: 0; transition: opacity 0.35s; }
+      @keyframes intro-respira { from { opacity: 0; transform: scale(0.86); } to { opacity: 1; transform: scale(1.06); } }
+      @keyframes intro-luz { from { background-color: #03050f; } }
+      @keyframes intro-enfoca { from { opacity: 0; filter: blur(18px); scale: 1.18; } }
+      @keyframes intro-enfoca-letra { from { opacity: 0; filter: blur(10px); } }
+      @keyframes intro-marca-sale { to { opacity: 0; filter: blur(16px); scale: 1.1; } }
+      @keyframes intro-abre {
+        from { --intro-r: -20vmax; animation-timing-function: cubic-bezier(0.3, 0.6, 0.4, 1); }
+        50% { --intro-r: 21vmax; animation-timing-function: cubic-bezier(0.6, 0, 0.7, 0.6); }
+        to { --intro-r: 92vmax; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="intro" aria-hidden="true">
+      <div class="intro-vidrio"></div>
+      <div class="intro-fondo"></div>
+      <div class="intro-marca">
+        <svg class="intro-logo" viewBox="0 0 200 200" width="124" height="124">
+          <defs><linearGradient id="intro-g" x1="20" y1="10" x2="180" y2="190" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7ccbff"/><stop offset="0.55" stop-color="#5eead4"/><stop offset="1" stop-color="#ffb56b"/></linearGradient></defs>
+          <path d="M100 8 L180 54 V146 L100 192 L20 146 V54 Z" fill="#070d24" stroke="url(#intro-g)" stroke-width="6" stroke-linejoin="round"/>
+          <path d="M100 26 L164 63 V137 L100 174 L36 137 V63 Z" fill="none" stroke="#7ccbff" stroke-opacity=".22" stroke-width="2"/>
+          <g fill="none" stroke="url(#intro-g)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M47 140 L78 63 L109 140"/><path d="M60 112 H96"/><path d="M122 140 V63 H139 A21 21 0 0 1 139 105 H122"/><path d="M141 105 L158 140"/>
+          </g>
+          <circle cx="100" cy="8" r="5" fill="#ffb56b"/>
+        </svg>
+        <svg class="intro-nombre" viewBox="0 -50 361 52" width="330" height="48" fill="url(#intro-n)">
+          <defs><linearGradient id="intro-n" x1="0" y1="0" x2="361" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#eaf1ff"/><stop offset="0.6" stop-color="#7ccbff"/><stop offset="1" stop-color="#5eead4"/></linearGradient></defs>
+          <path style="--i:0" d="M13.85 -9.24V-19.9H46.89V-9.24ZM39.35 -48 61.2 0H47.03L28.71 -42.34H32.55L14.23 0H0.06L21.91 -48Z"/>
+          <path style="--i:1" d="M64.63 -36.57H77.94L80.12 -23.5V0H67.04V-24.26ZM97.22 -37.13V-25.96Q95.35 -26.34 93.65 -26.52Q91.94 -26.69 90.55 -26.69Q87.68 -26.69 85.31 -25.56Q82.95 -24.42 81.53 -21.86Q80.12 -19.3 80.12 -15.04L77.62 -18.14Q78.11 -22.05 79.13 -25.57Q80.14 -29.08 81.9 -31.79Q83.65 -34.5 86.29 -36.06Q88.92 -37.62 92.69 -37.62Q93.78 -37.62 94.93 -37.5Q96.08 -37.38 97.22 -37.13Z"/>
+          <path style="--i:2" d="M146.82 -15.42Q146.3 -10.52 143.22 -6.81Q140.15 -3.1 135.27 -1.02Q130.39 1.05 124.31 1.05Q117.57 1.05 112.44 -1.39Q107.31 -3.83 104.43 -8.19Q101.55 -12.56 101.55 -18.27Q101.55 -24.01 104.43 -28.36Q107.31 -32.7 112.44 -35.16Q117.57 -37.62 124.31 -37.62Q130.39 -37.62 135.27 -35.55Q140.15 -33.47 143.22 -29.78Q146.3 -26.09 146.82 -21.12H133.83Q133.12 -24.41 130.56 -26.16Q127.99 -27.9 124.31 -27.9Q121.43 -27.9 119.26 -26.78Q117.09 -25.66 115.92 -23.51Q114.76 -21.36 114.76 -18.27Q114.76 -15.19 115.92 -13.05Q117.09 -10.91 119.26 -9.79Q121.43 -8.67 124.31 -8.67Q128.02 -8.67 130.58 -10.52Q133.15 -12.36 133.83 -15.42Z"/>
+          <path style="--i:3" d="M153.52 -49.28H166.6V0H153.52ZM180 -37.62Q185.27 -37.62 188.97 -35.51Q192.67 -33.41 194.64 -29.56Q196.6 -25.72 196.6 -20.45V0H183.52V-18.53Q183.52 -22.66 181.44 -24.82Q179.36 -26.98 175.47 -26.98Q172.76 -26.98 170.75 -25.84Q168.75 -24.69 167.67 -22.59Q166.6 -20.48 166.6 -17.59L162.54 -19.69Q163.31 -25.55 165.79 -29.54Q168.28 -33.52 171.95 -35.57Q175.62 -37.62 180 -37.62Z"/>
+          <path style="--i:4" d="M229.68 -48Q238.22 -48 244.62 -45.01Q251.03 -42.02 254.6 -36.63Q258.17 -31.24 258.17 -24Q258.17 -16.79 254.6 -11.39Q251.03 -5.98 244.62 -2.99Q238.22 0 229.68 0H205.72V-48ZM218.93 -5.59 212.6 -11.8H230.68Q234.99 -11.8 238.16 -13.31Q241.33 -14.81 243.04 -17.56Q244.76 -20.3 244.76 -24Q244.76 -27.76 243.04 -30.48Q241.33 -33.19 238.16 -34.69Q234.99 -36.2 230.68 -36.2H212.6L218.93 -42.41Z"/>
+          <path style="--i:5" d="M287.03 1.05Q280.38 1.05 275.17 -1.39Q269.95 -3.83 266.94 -8.21Q263.94 -12.6 263.94 -18.41Q263.94 -24.15 266.82 -28.47Q269.71 -32.78 274.74 -35.2Q279.77 -37.62 286.12 -37.62Q292.66 -37.62 297.32 -34.78Q301.98 -31.95 304.49 -26.77Q306.99 -21.59 306.99 -14.55H274.53V-22.43H299.65L295.37 -19.67Q295.14 -22.45 293.98 -24.4Q292.82 -26.34 290.93 -27.37Q289.04 -28.4 286.42 -28.4Q283.54 -28.4 281.48 -27.26Q279.41 -26.11 278.28 -24.09Q277.14 -22.07 277.14 -19.42Q277.14 -15.96 278.7 -13.54Q280.26 -11.11 283.29 -9.83Q286.32 -8.55 290.74 -8.55Q294.78 -8.55 298.79 -9.61Q302.8 -10.68 306.05 -12.62V-4.3Q302.26 -1.74 297.45 -0.35Q292.65 1.05 287.03 1.05Z"/>
+          <path style="--i:6" d="M337.52 -6.21 333.06 -6.25 345.72 -36.57H359.64L342.56 0H327.68L310.59 -36.57H325.01Z"/>
+        </svg>
+        <p class="intro-desc">FullStack · Frontend · Backend · API</p>
+      </div>
+    </div>
+    <script>
+      (() => {
+        const raiz = document.documentElement, intro = document.getElementById('intro')
+        // ?solo= es la vista de pruebas de una sección: va sin presentación
+        if (new URLSearchParams(location.search).has('solo')) return intro.remove()
+        let quieta = matchMedia('(prefers-reduced-motion: reduce)').matches
+        try { quieta ||= localStorage.getItem('motion-paused') === '1' } catch {}
+        raiz.classList.toggle('intro-quieta', quieta)
+        raiz.classList.add('con-intro')
+        // Seguro: si la app no llega a cerrarla, se quita sola.
+        setTimeout(() => { intro.remove(); raiz.classList.remove('con-intro') }, 20000)
+      })()
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

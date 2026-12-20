@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.vite/
+*.local
+.env*
+.DS_Store
+
+# material de trabajo que no hace falta para el sitio
+originales/
+fuentes-png/
+.taste-skill/
+.claude/
