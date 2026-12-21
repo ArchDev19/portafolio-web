@@ -1,0 +1,1 @@
+import{I as e,h as t,m as n}from"./datos-DLggdK_r.js";var r=e();function i({href:e,scroll:i=!0,prefetch:a,replace:o=!1,onClick:s,...c}){return r.jsx(`a`,{href:n(e),onClick:n=>{s?.(n),n.defaultPrevented||n.button!==0||n.metaKey||n.ctrlKey||n.shiftKey||n.altKey||!e.startsWith(`/`)||(n.preventDefault(),t(e,{reemplazar:o,scroll:i}))},...c})}export{i as t};

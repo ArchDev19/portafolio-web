@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { certificados } from '../content.js'
+import { certificados as lista } from '../content.js'
+import archivos from 'virtual:certificados'
 import { cargarPdfjs } from '../lib/pdf.js'
 import { useTextos } from '../lib/idioma.js'
 import { useAutoMotion } from '../lib/motion.js'
@@ -9,6 +10,47 @@ const esPdf = (a) => /\.pdf$/i.test(a)
 const url = (a) => ruta(`certificados/${a}`)
 const mod = (a, n) => ((a % n) + n) % n
 const AUTO_MS = 4800
+const sinExt = (f) => f.replace(/\.[^.]+$/, '').toLowerCase()
+
+// Dibujo de cada certificado mientras no está el archivo real (trazo fino, un acento dorado).
+const DIBUJOS = {
+  javascript: (
+    <>
+      <rect x="14" y="14" width="52" height="52" rx="9" className="il-oro" />
+      <path d="M38 32v16c0 5-3 7-7 7M60 35c-2-3-4-4-7-4-4 0-6 2-6 5 0 7 13 4 13 12 0 4-3 7-7 7-4 0-7-2-8-5" />
+    </>
+  ),
+  'bases-de-datos': (
+    <>
+      <ellipse cx="40" cy="20" rx="22" ry="8" className="il-oro" />
+      <path d="M18 20v40c0 4.5 10 8 22 8s22-3.5 22-8V20M18 33c0 4.5 10 8 22 8s22-3.5 22-8M18 46c0 4.5 10 8 22 8s22-3.5 22-8" />
+    </>
+  ),
+  rust: (
+    <>
+      <circle cx="40" cy="40" r="24" />
+      <path d="M40 10v6M40 64v6M10 40h6M64 40h6M19 19l4 4M57 57l4 4M19 61l4-4M57 23l4-4" />
+      <path d="M30 52V28h11c5 0 8 3 8 7s-3 7-8 7H30M41 42l9 10" className="il-oro-trazo" />
+    </>
+  ),
+  'agentes-ia': (
+    <>
+      <circle cx="40" cy="40" r="9" className="il-oro" />
+      <circle cx="14" cy="20" r="5" /><circle cx="66" cy="18" r="5" /><circle cx="68" cy="60" r="5" /><circle cx="14" cy="62" r="5" />
+      <path d="M18 23l15 11M62 21 47 34M64 57 48 45M18 59l15-12" />
+    </>
+  ),
+  'sena-adso': (
+    <>
+      <rect x="10" y="16" width="60" height="40" rx="4" />
+      <path d="M4 64h72M32 30l-7 6 7 6M48 30l7 6-7 6" />
+      <path d="M43 28l-6 16" className="il-oro-trazo" />
+    </>
+  ),
+}
+const Ilustracion = ({ clave }) => (
+  <svg className="cert-ilus" viewBox="0 0 80 80" aria-hidden="true">{DIBUJOS[clave]}</svg>
+)
 
 // Primera página de un PDF dibujada en un canvas (solo se pide pdf.js si hay algún PDF).
 function PdfMiniatura({ archivo, titulo }) {
@@ -45,9 +87,10 @@ function Contenido({ c }) {
   return (
     <span className="cert-papel">
       <span className="cert-sello" aria-hidden="true" />
+      <Ilustracion clave={c.clave} />
       <span className="cert-kicker">{t.uno}</span>
       <span className="cert-titulo">{c.titulo}</span>
-      <span className="cert-entidad">{c.entidad}{c.fecha ? `, ${c.fecha}` : ''}</span>
+      {c.entidad && <span className="cert-entidad">{c.entidad}</span>}
     </span>
   )
 }
@@ -62,6 +105,9 @@ const Flecha = ({ lado }) => (
 // Se mueve a mano: arrastrando (ratón o dedo), con dos dedos en el touchpad, con las flechas o con el teclado.
 export default function Certificados() {
   const t = useTextos().certificados
+  const certificados = lista.map((c) => ({
+    ...c, titulo: t.nombres[c.clave], archivo: archivos.find((f) => sinExt(f) === c.clave) ?? '',
+  }))
   const n = certificados.length
   const varios = n > 1
   const [act, setAct] = useState(0)
@@ -170,7 +216,7 @@ export default function Certificados() {
                   style={{ '--o': o.toFixed(3), '--ao': ao.toFixed(3), pointerEvents: ao < 2.2 ? 'auto' : 'none', ...(saltan[i] ? { transition: 'none' } : null) }}
                   aria-hidden={base[i] !== 0 ? true : undefined}
                 >
-                  <Etiqueta className="cert-tarjeta" tabIndex={activa ? 0 : -1} aria-label={`${c.titulo}, ${c.entidad}${activa && c.archivo ? ` (${t.abrir})` : ''}`} {...props}>
+                  <Etiqueta className="cert-tarjeta" tabIndex={activa ? 0 : -1} aria-label={`${c.titulo}${c.entidad ? `, ${c.entidad}` : ''}${activa && c.archivo ? ` (${t.abrir})` : ''}`} {...props}>
                     <Contenido c={c} />
                     <span className="cert-brillo" aria-hidden="true" />
                     <span className="cert-chispa" style={{ '--x': '20%', '--y': '28%', '--d': '0s' }} aria-hidden="true" />

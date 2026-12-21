@@ -28,7 +28,6 @@ export default {
     perfiles: 'Profiles and résumé',
     cv: 'Download résumé',
     carnet: ['access: production', 'sudo: granted'],
-    pista: 'Drag the badge and let go',
   },
 
   sobreMi: {
@@ -36,8 +35,6 @@ export default {
     grupo: 'Photo with a bubble: move it with the cursor, your finger or the arrow keys',
     rol: 'Backend and AI · APIs, agents and automation',
     etiqueta: 'Portfolio',
-    pistaMouse: 'Move the cursor over the photo',
-    pistaDedo: 'Slide your finger over the photo',
     vineta: [
       'Hey! Yes, you with the cursor.',
       'Looking for the other me? Found me.',
@@ -104,13 +101,14 @@ export default {
 
   proyectos: {
     titulo: 'Projects',
-    entrada: 'Ten finished, tested projects.',
+    entrada: 'Ten projects, each with a demo you can try.',
     cuenta: (n) => `${n} projects`,
     de: (nombre) => `${nombre} projects`,
     boton: (nombre, n, abierta) => `${nombre} folder, ${n} projects. ${abierta ? 'Close' : 'Open'}`,
     tecnologias: 'Technologies',
-    publicado: 'Published',
-    terminado: 'Finished',
+    enVivo: 'Live demo',
+    probar: 'open the demo in a new tab',
+    codigo: 'Code',
     carpetas: { backend: '~/projects/backend', frontend: '~/projects/frontend' },
     backend: [
       ['Multi-tenant SaaS API', 'Many companies on one API, and none can see another’s data.'],
@@ -135,6 +133,13 @@ export default {
   },
 
   certificados: {
+    nombres: {
+      javascript: 'JavaScript Algorithms and Data Structures',
+      'bases-de-datos': 'Databases',
+      rust: 'Rust',
+      'agentes-ia': 'AI agents',
+      'sena-adso': 'Software Analysis and Development (ADSO)',
+    },
     titulo: 'Certificates',
     tipo: 'carousel',
     uno: 'Certificate',

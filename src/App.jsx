@@ -45,10 +45,6 @@ function DosCaras() {
           <span>{s.rol}</span>
         </p>
         <p className="escena-tag">{s.etiqueta}</p>
-        <p className="escena-pista">
-          <span className="pista-mouse">{s.pistaMouse}</span>
-          <span className="pista-touch">{s.pistaDedo}</span>
-        </p>
         <ul className="escena-redes">
           <li>
             <a className="hero-ic" href={perfil.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`LinkedIn (${t.otraPestana})`}>

@@ -28,7 +28,6 @@ export default {
     perfiles: 'Perfis e currículo',
     cv: 'Baixar currículo',
     carnet: ['acesso: produção', 'sudo: concedido'],
-    pista: 'Arraste o crachá e solte',
   },
 
   sobreMi: {
@@ -36,8 +35,6 @@ export default {
     grupo: 'Foto com bolha: mova com o cursor, o dedo ou as setas',
     rol: 'Backend e IA · APIs, agentes e automação',
     etiqueta: 'Portfólio',
-    pistaMouse: 'Passe o cursor sobre a foto',
-    pistaDedo: 'Deslize o dedo sobre a foto',
     vineta: [
       'Ei! Você mesmo, o do cursor.',
       'Procurando meu outro eu? Achou.',
@@ -104,13 +101,14 @@ export default {
 
   proyectos: {
     titulo: 'Projetos',
-    entrada: 'Dez projetos prontos e testados.',
+    entrada: 'Dez projetos, cada um com uma demo para testar.',
     cuenta: (n) => `${n} projetos`,
     de: (nombre) => `Projetos de ${nombre}`,
     boton: (nombre, n, abierta) => `Pasta ${nombre}, ${n} projetos. ${abierta ? 'Fechar' : 'Abrir'}`,
     tecnologias: 'Tecnologias',
-    publicado: 'Publicado',
-    terminado: 'Concluído',
+    enVivo: 'Demo ao vivo',
+    probar: 'abrir a demonstração em outra aba',
+    codigo: 'Código',
     carpetas: { backend: '~/projetos/backend', frontend: '~/projetos/frontend' },
     backend: [
       ['API multiempresa (SaaS)', 'Muitas empresas em uma só API, sem que uma veja os dados da outra.'],
@@ -135,6 +133,13 @@ export default {
   },
 
   certificados: {
+    nombres: {
+      javascript: 'JavaScript Algorithms and Data Structures',
+      'bases-de-datos': 'Bancos de dados',
+      rust: 'Rust',
+      'agentes-ia': 'Agentes de IA',
+      'sena-adso': 'Análise e Desenvolvimento de Software (ADSO)',
+    },
     titulo: 'Certificados',
     tipo: 'carrossel',
     uno: 'Certificado',

@@ -1,0 +1,1 @@
+import{d as e,n as t,r as n}from"./http-CaawfGso.js";var r=t((t,r)=>Response.json(e(t,(new URL(r.url).searchParams.get(`q`)??``).slice(0,300),n(r))));export{r as GET};

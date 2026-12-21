@@ -1,0 +1,1 @@
+import{a as e,i as t,n,p as r,s as i,t as a,w as o}from"./http-CaawfGso.js";var s=n(e=>Response.json({codigo:r(e)})),c=n(async(n,r)=>{let{codigo:s}=await r.json().catch(()=>({})),c=typeof s==`string`?o(s):void 0;return c?((await i()).set(a,c,e(r)),Response.json({ok:!0})):t(404,`Ese código no existe o ya venció. Pide uno nuevo en el otro equipo`)});export{s as POST,c as PUT};

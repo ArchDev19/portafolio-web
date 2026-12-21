@@ -1,5 +1,28 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { readdirSync } from 'node:fs'
+
+// Lista los archivos de public/certificados/ para que la página los muestre solos, sin tocar el código.
+const CERTS = 'public/certificados'
+const certificados = () => ({
+  name: 'certificados',
+  resolveId: (id) => (id === 'virtual:certificados' ? '\0certificados' : null),
+  load(id) {
+    if (id !== '\0certificados') return
+    const archivos = readdirSync(CERTS).filter((f) => /\.(pdf|webp|png|jpe?g|avif)$/i.test(f))
+    return `export default ${JSON.stringify(archivos)}`
+  },
+  configureServer(server) {
+    server.watcher.add(CERTS)
+    const cambio = (f) => {
+      if (!f.includes('certificados')) return
+      const m = server.moduleGraph.getModuleById('\0certificados')
+      if (m) server.moduleGraph.invalidateModule(m)
+      server.ws.send({ type: 'full-reload' })
+    }
+    server.watcher.on('add', cambio).on('unlink', cambio)
+  },
+})
 
 // Anuncia en el HTML los archivos que la página va a necesitar enseguida, para que se descarguen mientras
 // corre la presentación. El navegador los baja sin ejecutarlos; de eso se encarga src/main.jsx.
@@ -40,6 +63,6 @@ const base = '/portafolio-web/'
 
 export default defineConfig(({ command }) => ({
   base: command === 'build' ? base : '/',
-  plugins: [react(), adelantar({ ya: ['montar'], despues: ['Lanyard'] })],
+  plugins: [react(), certificados(), adelantar({ ya: ['montar'], despues: ['Lanyard'] })],
   build: { assetsDir: 'static', chunkSizeWarningLimit: 3500 },
 }))

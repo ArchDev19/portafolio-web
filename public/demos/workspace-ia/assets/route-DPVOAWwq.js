@@ -1,0 +1,1 @@
+import{a as e,m as t,o as n,r,s as i,t as a,y as o}from"./http-CaawfGso.js";async function s(s){let c=await n();if(c)return Response.json(o(c));let{espacio:l,clave:u}=t(r(s));return(await i()).set(a,u,e(s)),Response.json(o(l))}export{s as GET};

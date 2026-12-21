@@ -1,0 +1,1 @@
+export{t as DatabaseSync,i as default,n as guardarEn,r as persistencia}from"./sqlite-B6Ph-akA.js";

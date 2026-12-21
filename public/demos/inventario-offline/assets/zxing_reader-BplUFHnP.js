@@ -1,0 +1,1 @@
+var e=`/portafolio-web/demos/inventario-offline/assets/zxing_reader-xXr49bmf.wasm`;export{e as default};

@@ -30,7 +30,6 @@ export default {
     perfiles: 'Perfiles y CV',
     cv: 'Descargar CV',
     carnet: ['acceso: producción', 'sudo: concedido'],
-    pista: 'Arrastra el carnet y suéltalo',
   },
 
   sobreMi: {
@@ -38,8 +37,6 @@ export default {
     grupo: 'Foto con burbuja: muévela con el cursor, el dedo o las flechas',
     rol: 'Backend e IA · APIs, agentes y automatización',
     etiqueta: 'Portafolio',
-    pistaMouse: 'Mueve el cursor sobre la foto',
-    pistaDedo: 'Desliza el dedo sobre la foto',
     // Frases de la viñeta del héroe: cortas se leen mejor. Van rotando cada vez que la burbuja pasa por él.
     vineta: [
       '¡Oye! Sí, tú, el del cursor.',
@@ -109,13 +106,14 @@ export default {
 
   proyectos: {
     titulo: 'Proyectos',
-    entrada: 'Diez proyectos terminados y probados.',
+    entrada: 'Diez proyectos, cada uno con una demo para probar.',
     cuenta: (n) => `${n} proyectos`,
     de: (nombre) => `Proyectos de ${nombre}`,
     boton: (nombre, n, abierta) => `Carpeta ${nombre}, ${n} proyectos. ${abierta ? 'Cerrar' : 'Abrir'}`,
     tecnologias: 'Tecnologías',
-    publicado: 'Publicado',
-    terminado: 'Terminado',
+    enVivo: 'Demo en vivo',
+    probar: 'abrir la demostración en otra pestaña',
+    codigo: 'Código',
     carpetas: { backend: '~/proyectos/backend', frontend: '~/proyectos/frontend' },
     backend: [
       ['API multiempresa (SaaS)', 'Muchas empresas en una sola API, sin que ninguna vea los datos de otra.'],
@@ -140,6 +138,13 @@ export default {
   },
 
   certificados: {
+    nombres: {
+      javascript: 'JavaScript Algorithms and Data Structures',
+      'bases-de-datos': 'Bases de datos',
+      rust: 'Rust',
+      'agentes-ia': 'Agentes de IA',
+      'sena-adso': 'Análisis y Desarrollo de Software (ADSO)',
+    },
     titulo: 'Certificados',
     tipo: 'carrusel',
     uno: 'Certificado',

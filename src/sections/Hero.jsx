@@ -170,7 +170,7 @@ export default function Hero() {
         </p>
         <pre className="term enter" style={{ '--d': '1140ms' }} aria-label={p.terminal}>
           <span className="term-p">$</span> whoami{'\n'}
-          <span className="term-o">backend developer @ Jenny-Hires · {perfil.ubicacion}</span>
+          <span className="term-o">backend developer + Agent AI · {perfil.ubicacion}</span>
         </pre>
         <div className="hero-actions enter" style={{ '--d': '1200ms' }}>
           <a className="btn" href="#proyectos">{p.proyectos}</a>
@@ -202,7 +202,6 @@ export default function Hero() {
             <Lanyard foto={ruta('assets/fotos/carnet.webp')} lineas={p.carnet} activo={activo} />
           </Suspense>
         </SinWebGL>
-        <p className="hero-hint">{p.pista}</p>
       </div>
     </section>
   )

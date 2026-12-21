@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { carpetas } from '../content.js'
+import { carpetas, demoDe, repoDe } from '../content.js'
 import { useTextos } from '../lib/idioma.js'
 import { ruta } from '../lib/ruta.js'
 import Aurora from './Aurora.jsx'
@@ -10,12 +10,14 @@ function Proy({ p, textos: [titulo, texto], img }) {
     <article className="proy">
       <img className="proy-img" src={img} alt="" width="640" height="400" loading="lazy" decoding="async" draggable="false" />
       <div className="proy-cuerpo">
-        <span className="proy-estado">{p.enlace ? t.publicado : t.terminado}</span>
-        <h3 className="proy-titulo">{p.enlace ? <a href={p.enlace} target="_blank" rel="noreferrer">{titulo}</a> : titulo}</h3>
+        <span className="proy-estado">{t.enVivo}</span>
+        {/* Toda la tarjeta abre la demostración; el enlace al código va aparte, por encima. */}
+        <h3 className="proy-titulo"><a className="proy-demo" href={demoDe(p.slug)} target="_blank" rel="noopener">{titulo}<span className="sr-only"> ({t.probar})</span></a></h3>
         <p className="proy-texto">{texto}</p>
         <ul className="proy-stack" aria-label={t.tecnologias}>
           {p.stack.map((s) => <li key={s}>{s}</li>)}
         </ul>
+        <a className="proy-codigo" href={repoDe(p.slug)} target="_blank" rel="noopener noreferrer">{t.codigo}<span className="sr-only"> {titulo}</span></a>
       </div>
     </article>
   )
