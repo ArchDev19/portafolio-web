@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import { readdirSync } from 'node:fs'
+import { existsSync, readdirSync } from 'node:fs'
 
 // Lista los archivos de public/certificados/ para que la página los muestre solos, sin tocar el código.
 const CERTS = 'public/certificados'
@@ -9,7 +9,7 @@ const certificados = () => ({
   resolveId: (id) => (id === 'virtual:certificados' ? '\0certificados' : null),
   load(id) {
     if (id !== '\0certificados') return
-    const archivos = readdirSync(CERTS).filter((f) => /\.(pdf|webp|png|jpe?g|avif)$/i.test(f))
+    const archivos = (existsSync(CERTS) ? readdirSync(CERTS) : []).filter((f) => /\.(pdf|webp|png|jpe?g|avif)$/i.test(f))
     return `export default ${JSON.stringify(archivos)}`
   },
   configureServer(server) {
